@@ -157,3 +157,38 @@ void updateStudent(void)
 
     printf("No student found with roll %d.\n", roll);
 }
+
+/* Delete a student record by roll number. */
+void deleteStudent(void)
+{
+    int roll;
+    printf("Enter roll number to delete: ");
+    scanf("%d", &roll);
+    clearInputBuffer();
+
+    Student students[MAX_STUDENTS];
+    int count = loadStudents(students);
+
+    int index = -1;
+    for (int i = 0; i < count; i++) {
+        if (students[i].roll == roll) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1) {
+        printf("No student found with roll %d.\n", roll);
+        return;
+    }
+
+    /* Shift later records one step left to fill the gap */
+    for (int i = index; i < count - 1; i++) {
+        students[i] = students[i + 1];
+    }
+    count--;
+
+    /* Rewrite the file without the deleted record */
+    saveStudents(students, count);
+    printf("Student with roll %d deleted successfully.\n", roll);
+}

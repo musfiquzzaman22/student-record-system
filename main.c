@@ -45,7 +45,7 @@ int main(void)
                 updateStudent();
                 break;
             case 5:
-                printf("Coming soon.\n");
+                deleteStudent();
                 break;
             case 0:
                 printf("Goodbye!\n");
