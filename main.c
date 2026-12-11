@@ -33,7 +33,7 @@ int main(void)
 
         switch (choice) {
             case 1:
-                printf("Coming soon.\n");
+                addStudent();
                 break;
             case 2:
                 printf("Coming soon.\n");

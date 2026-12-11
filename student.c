@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <string.h>
+#include "student.h"
+
+#define DATA_FILE "students.txt"
+#define MAX_STUDENTS 100
+
+/* Records are stored one per line like this:
+   roll|name|marks
+   Example: 101|Rahim Uddin|85.50
+   The '|' separator lets names contain spaces. */
+
+/* Read all records from the file into an array.
+   Returns how many students were read. */
+static int loadStudents(Student students[])
+{
+    FILE *fp = fopen(DATA_FILE, "r");
+    if (fp == NULL) {
+        return 0; /* file does not exist yet */
+    }
+
+    int count = 0;
+    while (count < MAX_STUDENTS &&
+           fscanf(fp, "%d|%49[^|]|%f\n",
+                  &students[count].roll,
+                  students[count].name,
+                  &students[count].marks) == 3) {
+        count++;
+    }
+
+    fclose(fp);
+    return count;
+}
+
+/* Write all records back to the file (overwrites old data). */
+static void saveStudents(Student students[], int count)
+{
+    FILE *fp = fopen(DATA_FILE, "w");
+    if (fp == NULL) {
+        printf("Error: could not open %s\n", DATA_FILE);
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+        fprintf(fp, "%d|%s|%.2f\n",
+                students[i].roll, students[i].name, students[i].marks);
+    }
+
+    fclose(fp);
+}
+
+/* Remove the leftover newline in the input buffer after scanf. */
+static void clearInputBuffer(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+        /* discard characters */
+    }
+}
+
+/* Add a new student and append it to the file. */
+void addStudent(void)
+{
+    Student s;
+
+    printf("Enter roll number: ");
+    scanf("%d", &s.roll);
+    clearInputBuffer();
+
+    printf("Enter name: ");
+    fgets(s.name, sizeof(s.name), stdin);
+    s.name[strcspn(s.name, "\n")] = '\0'; /* remove trailing newline */
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+    clearInputBuffer();
+
+    FILE *fp = fopen(DATA_FILE, "a"); /* "a" = append mode */
+    if (fp == NULL) {
+        printf("Error: could not open %s\n", DATA_FILE);
+        return;
+    }
+
+    fprintf(fp, "%d|%s|%.2f\n", s.roll, s.name, s.marks);
+    fclose(fp);
+
+    printf("Student added successfully.\n");
+}
