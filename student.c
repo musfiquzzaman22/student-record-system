@@ -105,3 +105,27 @@ void displayStudents(void)
                students[i].roll, students[i].name, students[i].marks);
     }
 }
+
+/* Search for a student by roll number. */
+void searchStudent(void)
+{
+    int roll;
+    printf("Enter roll number to search: ");
+    scanf("%d", &roll);
+    clearInputBuffer();
+
+    Student students[MAX_STUDENTS];
+    int count = loadStudents(students);
+
+    for (int i = 0; i < count; i++) {
+        if (students[i].roll == roll) {
+            printf("\nStudent found:\n");
+            printf("Roll  : %d\n", students[i].roll);
+            printf("Name  : %s\n", students[i].name);
+            printf("Marks : %.2f\n", students[i].marks);
+            return;
+        }
+    }
+
+    printf("No student found with roll %d.\n", roll);
+}

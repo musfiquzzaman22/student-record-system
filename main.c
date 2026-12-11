@@ -39,7 +39,7 @@ int main(void)
                 displayStudents();
                 break;
             case 3:
-                printf("Coming soon.\n");
+                searchStudent();
                 break;
             case 4:
                 printf("Coming soon.\n");
