@@ -67,13 +67,28 @@ void addStudent(void)
     scanf("%d", &s.roll);
     clearInputBuffer();
 
+    /* Do not allow two students with the same roll */
+    Student students[MAX_STUDENTS];
+    int count = loadStudents(students);
+    for (int i = 0; i < count; i++) {
+        if (students[i].roll == s.roll) {
+            printf("Roll %d already exists. Student not added.\n", s.roll);
+            return;
+        }
+    }
+
     printf("Enter name: ");
     fgets(s.name, sizeof(s.name), stdin);
     s.name[strcspn(s.name, "\n")] = '\0'; /* remove trailing newline */
 
-    printf("Enter marks: ");
+    printf("Enter marks (0-100): ");
     scanf("%f", &s.marks);
     clearInputBuffer();
+
+    if (s.marks < 0 || s.marks > 100) {
+        printf("Marks must be between 0 and 100. Student not added.\n");
+        return;
+    }
 
     FILE *fp = fopen(DATA_FILE, "a"); /* "a" = append mode */
     if (fp == NULL) {
