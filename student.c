@@ -86,3 +86,22 @@ void addStudent(void)
 
     printf("Student added successfully.\n");
 }
+
+/* Display all students saved in the file. */
+void displayStudents(void)
+{
+    Student students[MAX_STUDENTS];
+    int count = loadStudents(students);
+
+    if (count == 0) {
+        printf("No student records found.\n");
+        return;
+    }
+
+    printf("\n%-10s %-25s %s\n", "Roll", "Name", "Marks");
+    printf("------------------------------------------\n");
+    for (int i = 0; i < count; i++) {
+        printf("%-10d %-25s %.2f\n",
+               students[i].roll, students[i].name, students[i].marks);
+    }
+}

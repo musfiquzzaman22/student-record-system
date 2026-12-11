@@ -36,7 +36,7 @@ int main(void)
                 addStudent();
                 break;
             case 2:
-                printf("Coming soon.\n");
+                displayStudents();
                 break;
             case 3:
                 printf("Coming soon.\n");
