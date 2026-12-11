@@ -129,3 +129,31 @@ void searchStudent(void)
 
     printf("No student found with roll %d.\n", roll);
 }
+
+/* Update the marks of a student. */
+void updateStudent(void)
+{
+    int roll;
+    printf("Enter roll number to update: ");
+    scanf("%d", &roll);
+    clearInputBuffer();
+
+    Student students[MAX_STUDENTS];
+    int count = loadStudents(students);
+
+    for (int i = 0; i < count; i++) {
+        if (students[i].roll == roll) {
+            printf("Current marks of %s: %.2f\n",
+                   students[i].name, students[i].marks);
+            printf("Enter new marks: ");
+            scanf("%f", &students[i].marks);
+            clearInputBuffer();
+
+            saveStudents(students, count);
+            printf("Marks updated successfully.\n");
+            return;
+        }
+    }
+
+    printf("No student found with roll %d.\n", roll);
+}

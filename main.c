@@ -42,7 +42,7 @@ int main(void)
                 searchStudent();
                 break;
             case 4:
-                printf("Coming soon.\n");
+                updateStudent();
                 break;
             case 5:
                 printf("Coming soon.\n");
